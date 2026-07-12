@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Nền chàm đậm, chữ kem — cảm hứng thổ cẩm vùng cao */
+body {
+  @apply bg-cham-dam text-kem select-none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* ── Animation ─────────────────────────────────── */
+
+/* Bàn tay bung ra khi reveal */
+@keyframes hand-pop {
+  0%   { transform: scale(0.55); }
+  60%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+.hand-pop { animation: hand-pop 0.45s ease-out both; }
+
+/* Banner kết quả trồi lên */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fade-up 0.3s ease-out both; }
+
+/* Que đũa mới nhận bay vào */
+@keyframes stick-in {
+  from { opacity: 0; transform: translateY(-8px) rotate(-12deg); }
+  to   { opacity: 1; transform: translateY(0) rotate(0); }
+}
+.stick-in { animation: stick-in 0.4s ease-out both; }
+
+/* Ăn mừng "pắt mạ" */
+@keyframes pat-ma {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.25) rotate(-3deg); }
+  60% { transform: scale(1.1) rotate(3deg); }
+}
+.pat-ma { animation: pat-ma 0.7s ease-in-out both; }
+
+/* Vòng đếm ngược đập khi sắp hết giờ */
+@keyframes tick-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+.tick-pulse { animation: tick-pulse 0.5s ease-in-out infinite; }
+
+/* ── Nút bấm chung ─────────────────────────────── */
+@layer components {
+  .btn-num {
+    @apply rounded-xl font-bold text-lg py-3 bg-cham text-kem border border-kem/20
+           active:bg-vang active:text-cham-dam transition-colors;
+  }
+  .btn-num-on {
+    @apply bg-vang text-cham-dam border-vang;
+  }
+  .btn-main {
+    @apply block w-full rounded-2xl py-3.5 font-bold text-lg text-center transition-transform active:scale-95;
+  }
+}
