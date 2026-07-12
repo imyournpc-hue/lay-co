@@ -30,4 +30,24 @@ BƯỚC CUỐI CÒN LẠI (chỉ user làm được — cần giấy tờ thật
   3. (Tùy chọn, làm sau) IAP / quảng cáo / bot review.
 - Nhắc: bundle đang ở giai đoạn "Đang thử nghiệm"; sau khi review đạt, cần Push to Production bản bundle.
 - GitHub: user **imyournpc-hue**, repo **https://github.com/imyournpc-hue/lay-co** (push bằng `day-len-github.bat`).
-- Render: đăng nhập q
+- Render: đăng nhập qua GitHub, service **lay-co** (deploy từ public repo; build: `cd lay-co && npm install && npm run build && cd ../server && npm install`; start: `node server/index.js`).
+
+## File & quy trình
+- `lay-co/` mã nguồn game; `server/` server online; `dist/` là bản build.
+- `chay-game.bat` = cài + build + mở cửa sổ Lc Server. `dev.bat` = vite dev. `day-len-github.bat` = đẩy code (Render tự deploy lại hoặc bấm Manual Deploy).
+- `huong-dan-tai-khoan.md` = hướng dẫn các bước tài khoản còn lại.
+
+## Chưa làm — thứ tự gợi ý
+1. **Instant Games** — ✅ PHẦN CODE + ĐÓNG GÓI ĐÃ XONG (`lay-co-instant.zip`). Còn lại là việc trên tài khoản FB: tạo app FB thứ 2 use case "Trò chơi tức thì" (không gộp được với app Login), chọn Zero Permissions, upload zip, điền icon/mô tả/privacy, nộp review 3–5 ngày. Xem `huong-dan-instant-games.md`. Kiếm tiền (làm sau khi live): Audience Network (Meta giữ ~30%) + IAP, cần đăng ký payout — chưa gắn vào code.
+   - File mới: `lay-co/index.fbinstant.html`, `lay-co/src/main.fbinstant.jsx`, `lay-co/src/fbinstant.js`, `lay-co/src/components/FbPlayerBox.jsx`, `lay-co/vite.config.fbinstant.js`, `lay-co/fbapp-config.json`, `dong-goi-instant-games.bat`. Sửa: `App.jsx`, `HomePage.jsx` (thêm prop `target`), `package.json` (script `build:fbinstant`).
+2. **APK / CH Play**: ✅ ĐÃ THIẾT LẬP CAPACITOR + CI. Package ID **com.laycos.game**. Đã thêm `lay-co/capacitor.config.json`, deps Capacitor trong `package.json`, và workflow `.github/workflows/build-android.yml` (GitHub Actions tự build **APK debug**, tải ở tab Actions → Artifacts). Thư mục `android/` không commit (CI tự tạo; đã ignore). Đã test `cap add android` chạy OK trong VM. Hướng dẫn: `huong-dan-apk.md`.
+   - CÒN LẠI cho CH Play: mua Play Console **$25** + xác minh danh tính; tạo **keystore** (GIỮ KỸ) + đưa vào GitHub Secrets để build **AAB release đã ký** (sửa workflow thành bundleRelease + ký — báo Claude khi cần); tài khoản cá nhân mới bắt buộc closed testing **12 tester × 14 ngày**.
+3. **AdMob + Premium** (sau khi có app Android): quảng cáo interstitial giữa hiệp + rewarded; premium bỏ quảng cáo qua Play Billing (Google giữ 15%), lưu cờ premium theo tài khoản Firebase.
+4. **AI mức Khó**: thống kê `history` trong `AiPlayer` để bắt bài.
+
+## Lưu ý kỹ thuật cho Claude phiên sau
+- Sandbox Linux: file sync mount ↔ VM **hay bị cắt cụt/trễ** — file quan trọng nên ghi bằng bash heredoc vào `/sessions/<s>/mnt/Lc/...`; build trong thư mục local VM (vd `~/lc`) rồi copy `dist` về, KHÔNG build trực tiếp trên mount (esbuild segfault trên mount).
+- `npm install` quá 45s timeout → chạy lặp với cache, hoặc `--ignore-scripts`.
+- Xóa file trong thư mục user cần gọi tool `allow_cowork_file_delete` trước.
+- Chrome extension: điều khiển được, nhưng KHÔNG nhập mật khẩu/OTP/App Secret hộ user; các bước đăng nhập user tự làm. Firebase console phải kèm `?authuser=imyournpc@gmail.com` (account mặc định /u/0 là tài khoản khác).
+- Đăng nhập Google/FB chỉ chạy trên `localhost`/`127.0.0.1` và `lay-co.onrender.com` (IP LAN bị chặn).

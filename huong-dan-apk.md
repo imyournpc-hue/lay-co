@@ -13,7 +13,12 @@ Không cần cài Android Studio hay SDK trên máy bạn — GitHub build hộ 
 - Thư mục `android/` KHÔNG lưu trong repo — CI tự tạo mỗi lần build (đã thêm vào `.gitignore`).
 
 ## Cách lấy file APK
-1. Đẩy code lên GitHub: chạy `day-len-github.bat` (hoặc commit + push repo `lay-co`).
+1. Đẩy code lên GitHub. Mở **Git Bash** (hoặc CMD) tại thư mục `Lc` rồi chạy 2 lệnh:
+   ```
+   git pull origin main --no-edit
+   git push origin main
+   ```
+   (Cần `pull` trước vì repo GitHub đang có thêm 1 commit `privacy.html`. Lần đẩy này sẽ đưa cả mã Instant Games + Capacitor + workflow lên, tự kích hoạt build APK.)
 2. Vào repo trên GitHub → tab **Actions** → chọn lần chạy **"Build Android APK"** mới nhất.
    - Lần đầu build mất ~5–8 phút (tải Gradle/Android SDK trên runner).
 3. Kéo xuống mục **Artifacts** → tải **`lay-co-debug-apk`** → giải nén được `app-debug.apk`.

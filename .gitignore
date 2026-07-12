@@ -1,3 +1,6 @@
 node_modules/
 dist/
 dist-fbinstant/
+lay-co/android/
+*.log
+.DS_Store

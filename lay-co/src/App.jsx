@@ -28,4 +28,7 @@ export default function App({ target = 'web' } = {}) {
       return <SettingsPage settings={settings} onSaveSettings={onSaveSettings} nav={setPage} />;
     case 'privacy':
       return <PrivacyPage nav={setPage} />;
-    default
+    default:
+      return <HomePage settings={settings} onSaveSettings={onSaveSettings} nav={setPage} target={target} />;
+  }
+}

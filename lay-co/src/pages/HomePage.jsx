@@ -69,4 +69,20 @@ export default function HomePage({ settings, onSaveSettings, nav, target = 'web'
 
       {/* Hỏi lần đầu để gợi ý chế độ ra tay */}
       {hoiIntro && (
-        <div className="fixed inset-0 z-50 bg
+        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-6">
+          <div className="bg-cham rounded-2xl border border-kem/20 p-5 max-w-sm w-full space-y-3 text-center">
+            <div className="text-3xl">✋</div>
+            <h2 className="font-extrabold text-lg">Bạn đã biết chơi lày cỏ chưa?</h2>
+            <p className="text-sm text-kem/70">Để mình chọn cách ra tay phù hợp cho bạn nhé.</p>
+            <button className="btn-main bg-vang text-cham-dam !py-2.5 text-sm" onClick={() => traLoi(false)}>
+              Chưa — chỉ mình cách chơi (chế độ Đoán ngón)
+            </button>
+            <button className="btn-main bg-cham-dam border border-kem/25 !py-2.5 text-sm" onClick={() => traLoi(true)}>
+              Biết rồi — hô số kiểu truyền thống
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
