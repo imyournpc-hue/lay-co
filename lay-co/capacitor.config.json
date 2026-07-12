@@ -1,0 +1,8 @@
+{
+  "appId": "com.laycos.game",
+  "appName": "Lày cỏ",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": true
+  }
+}

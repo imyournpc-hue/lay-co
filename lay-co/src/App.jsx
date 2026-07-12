@@ -8,7 +8,8 @@ import SettingsPage from './pages/SettingsPage.jsx';
 import PrivacyPage from './pages/PrivacyPage.jsx';
 
 // ── Router đơn giản bằng state ─────────────────────
-export default function App() {
+// target: 'web' (mặc định) | 'fbinstant' (bản Facebook Instant Games)
+export default function App({ target = 'web' } = {}) {
   const [page, setPage] = useState(() =>
     location.pathname === '/privacy' ? 'privacy' : 'home'
   );
@@ -27,7 +28,4 @@ export default function App() {
       return <SettingsPage settings={settings} onSaveSettings={onSaveSettings} nav={setPage} />;
     case 'privacy':
       return <PrivacyPage nav={setPage} />;
-    default:
-      return <HomePage settings={settings} onSaveSettings={onSaveSettings} nav={setPage} />;
-  }
-}
+    default

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#33477e"/>
+      <stop offset="1" stop-color="#1e2a4a"/>
+    </linearGradient>
+    <linearGradient id="hand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4d47a"/>
+      <stop offset="1" stop-color="#e8c34a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="220" fill="url(#bg)"/>
+  <!-- vien tho cam -->
+  <rect x="60" y="60" width="904" height="904" rx="180" fill="none" stroke="#c0392b" stroke-width="26" opacity="0.85"/>
+  <!-- hoa tiet tho cam goc -->
+  <g fill="#c0392b" opacity="0.55">
+    <rect x="150" y="150" width="34" height="34" transform="rotate(45 167 167)"/>
+    <rect x="840" y="150" width="34" height="34" transform="rotate(45 857 167)"/>
+    <rect x="150" y="840" width="34" height="34" transform="rotate(45 167 857)"/>
+    <rect x="840" y="840" width="34" height="34" transform="rotate(45 857 857)"/>
+  </g>
+  <!-- ban tay xoe 5 ngon -->
+  <g transform="translate(512 560)">
+    <!-- long ban tay -->
+    <rect x="-150" y="-40" width="300" height="230" rx="80" fill="url(#hand)"/>
+    <!-- 5 ngon -->
+    <rect x="-150" y="-210" width="56" height="210" rx="28" fill="url(#hand)"/>
+    <rect x="-84"  y="-250" width="56" height="250" rx="28" fill="url(#hand)"/>
+    <rect x="-18"  y="-265" width="56" height="265" rx="28" fill="url(#hand)"/>
+    <rect x="48"   y="-250" width="56" height="250" rx="28" fill="url(#hand)"/>
+    <!-- ngon cai -->
+    <rect x="112"  y="-120" width="56" height="180" rx="28" fill="url(#hand)" transform="rotate(35 140 -30)"/>
+  </g>
+  <!-- chu Lay co -->
+  <text x="512" y="880" font-family="Arial, sans-serif" font-size="150" font-weight="800"
+        text-anchor="middle" fill="#f4e9d0">Lày cỏ</text>
+</svg>

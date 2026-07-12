@@ -1,0 +1,62 @@
+name: Build Android APK
+
+# Tự động build APK cho game Lày cỏ bằng Capacitor.
+# Chạy khi đẩy code lên nhánh main, hoặc bấm tay ở tab Actions (Run workflow).
+# APK tải về ở phần "Artifacts" của mỗi lần chạy.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lay-co/**'
+      - '.github/workflows/build-android.yml'
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lay-co
+    steps:
+      - name: Lấy mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cài Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Cài Java (JDK 17 cho Android)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Cài thư viện
+        run: npm install
+
+      - name: Build web (Vite -> dist)
+        run: npm run build
+
+      - name: Tạo nền tảng Android (Capacitor)
+        run: npx cap add android
+
+      - name: Đồng bộ web vào Android
+        run: npx cap sync android
+
+      - name: Trỏ Android SDK cho Gradle
+        run: echo "sdk.dir=$ANDROID_SDK_ROOT" > android/local.properties
+
+      - name: Build APK (debug)
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Đăng APK làm Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lay-co-debug-apk
+          path: lay-co/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

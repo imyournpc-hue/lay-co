@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#2b3a67" />
+    <title>Lày cỏ</title>
+    <!-- Facebook Instant Games SDK v8.0 (Zero Permissions) — nạp từ CDN của FB -->
+    <script src="https://connect.facebook.net/en_US/fbinstant.8.0.js"></script>
+    <style>
+      html, body { margin: 0; background: #1e2a4a; }
+      /* Màn hình tải trong khi SDK khởi tạo */
+      #fb-splash {
+        position: fixed; inset: 0; z-index: 9999;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 18px; background: #1e2a4a; color: #f4e9d0;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      #fb-splash .logo { font-size: 56px; }
+      #fb-splash h1 {
+        margin: 0; font-size: 40px; font-weight: 800; color: #e8c34a;
+        text-shadow: 0 3px 0 #c0392b; letter-spacing: 1px;
+      }
+      #fb-bar { width: 200px; height: 8px; border-radius: 999px; background: rgba(244,233,208,.18); overflow: hidden; }
+      #fb-bar > i { display: block; height: 100%; width: 0%; background: #e8c34a; transition: width .2s ease; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="fb-splash">
+      <div class="logo">✋🎋</div>
+      <h1>Lày cỏ</h1>
+      <div id="fb-bar"><i></i></div>
+    </div>
+    <script type="module" src="/src/main.fbinstant.jsx"></script>
+  </body>
+</html>
